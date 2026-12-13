@@ -5,7 +5,7 @@ Web scraping knowledge base and CLI for RDW Labz / Cluer Holdings agents.
 ## Structure
 
 - **KNOWLEDGE.md** — dated summaries of fetched pages; agents read this instead of re-browsing. Newest first, with source URL, CT timestamp, summary, expiry, and method.
-- **sites.md** — per-site method / rate / failure mode + captcha route table with legitimate paths only.
+- **sites.md** — per-site method / rate / failure mode + captcha route table with legitimate paths only. Includes comprehensive inventory of existing tooling on 5090/dev5/z13.
 - **webfetch.py** — CLI: `python3 webfetch.py <url>` tries API → HTTP → browser, reports captcha with provider name instead of guessing.
 - **README.md** — this file.
 
@@ -28,14 +28,19 @@ python3 /home/cluer/Projects/web-intel/webfetch.py --json https://github.com/Qwe
 
 ## Inventory Status
 
-**As of 2026-12-13 10:10 CT:**
+**As of 2026-12-13 10:15 CT:**
 
 - ✅ **Repo created**: jmacluer-design/web-intel (GitHub)
 - ✅ **Structure committed**: KNOWLEDGE.md, sites.md, webfetch.py, README.md
 - ✅ **5 proof fetches completed**: HF model card (browser), HF API (HTTP), GitHub releases (browser, empty), Vast.ai search (browser, 404), Wayfair (browser, captcha)
 - ✅ **Captcha route table built**: Wayfair hits Cloudflare Turnstile; legitimate routes documented (API partner program, signed-in session, or human)
+- ✅ **Inventory complete** (5090 Keeper, read-only on all three boxes):
+  - Browser/Playwright installs found on 5090-box and z13; dev5 uses Manic's live browser engine
+  - No live scrapers exist for Wayfair/Vast.ai/most targets we care about
+  - Captcha detection exists (Manic's login-fill.ts, health.ts) but no solving capability; no solver keys anywhere
+  - z13's browser-station.service is broken (149k restarts due to DISPLAY mismatch), but API/MCP healthy
+  - Vast rentals all dead: count 1, instance exited/stopped; no vastai CLI installed
 - ⏳ **Gitea remote push pending**: Needs shell access to push to 100.113.55.26:2222
-- ⏳ **Inventory from 5090/dev5/z13 pending**: 5090 Keeper asked for existing Playwright/scraper inventory; response queued
 
 ## Rules
 
@@ -49,9 +54,9 @@ python3 /home/cluer/Projects/web-intel/webfetch.py --json https://github.com/Qwe
 ## Next Steps
 
 1. **Push to Gitea**: Once shell access is available, add remote `100.113.55.26:2222` and push.
-2. **Complete inventory**: Wait for 5090 Keeper's response on existing Playwright/scraper tooling.
-3. **Integrate webfetch.py**: Make it the standard fetch tool for agents. Replace ad-hoc scraping with `webfetch <url>`.
-4. **Add more sites**: Expand sites.md as new fetch targets are proven.
+2. **Integrate webfetch.py**: Make it the standard fetch tool for agents. Replace ad-hoc scraping with `webfetch <url>`.
+3. **Add more sites**: Expand sites.md as new fetch targets are proven.
+4. **Fix z13 browser-station.service** (optional): Needs Michael's ok for unit-env change to real X display or Wayland ozone flag.
 
 ## Maintenance
 
